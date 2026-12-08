@@ -33,7 +33,7 @@
       "Stir well for 2 minutes",
       "Spray near roots OR inject through drip system"
     ],
-    "image": "/images/products/soil-recharge/placeholder-800.svg",
+    "image": "/images/products/soil-recharge/soil-recharge.png",
     "category": "Soil Health",
     "dealerCategory": "Liquid Fermented Organic Manure",
     "dealerExtra": "Training &amp; Marketing Support available for channel partners",
@@ -77,7 +77,7 @@
       "Stir gently (do not aerate heavily &ndash; protects microbes)",
       "Drench soil near roots within 2 hours of mixing"
     ],
-    "image": "/images/products/root-guard/placeholder-800.svg",
+    "image": "/images/products/root-guard/root-guard.png",
     "category": "Root Health",
     "dealerCategory": "Liquid Organic Root Protectant &amp; Bio-stimulant",
     "dealerExtra": "High demand in: Tomato, chilli, banana, turmeric growing regions",
@@ -114,7 +114,7 @@
       { "label": "Interval", "value": "Every 15-20 days during active growth", "footnote": "Key stages: 15 DAS &rarr; Pre-flowering &rarr; Fruit setting" },
       { "label": "Recommended Crops", "value": "All Horticulture &amp; Agriculture Crops" }
     ],
-    "image": "/images/products/agni/placeholder-800.svg",
+    "image": "/images/products/agni/agni.png",
     "category": "Growth",
     "dealerCategory": "Natural Plant Growth Regulator",
     "dealerExtra": "Fast-moving SKU for paddy, vegetable, and horticulture growers",
@@ -158,7 +158,7 @@
       "Fill remaining water &amp; shake gently",
       "Spray thoroughly on leaves (underside too) OR drench soil"
     ],
-    "image": "/images/products/vaayu/placeholder-800.svg",
+    "image": "",
     "category": "Pest Control",
     "dealerCategory": "Organic Pest Repellent",
     "dealerExtra": "High demand in: Paddy, cotton, vegetable growing regions",
