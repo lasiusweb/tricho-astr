@@ -1,5 +1,6 @@
 # build output
 dist/
+dist_test.html
 
 # CI artifacts
 ci-artifacts/
@@ -8,6 +9,7 @@ ci-artifacts/
 axe-*.json
 lighthouse-*.json
 pa11y-*.json
+.lighthouseci/
 
 # generated types
 .astro/
