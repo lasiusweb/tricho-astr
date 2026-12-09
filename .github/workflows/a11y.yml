@@ -8,6 +8,9 @@ jobs:
   a11y:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Checkout
@@ -74,6 +77,8 @@ jobs:
           awk -v s="${{ steps.lighthouse.outputs.score }}" 'BEGIN { if (s < 0.9) { print "ACCESSIBILITY SCORE TOO LOW: " s; exit 1 } else { print "Accessibility score OK: " s; exit 0 } }'
 
       - name: Comment PR with scores
+        # Reporting only; a token without write access (e.g. fork PRs) must not fail the gate
+        continue-on-error: true
         uses: actions/github-script@v6
         env:
           LH_SCORE: ${{ steps.lighthouse.outputs.score }}
