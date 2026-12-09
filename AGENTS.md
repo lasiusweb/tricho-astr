@@ -61,12 +61,14 @@ Product data lives in `src/data/products.json` — a Content Layer `file()` load
 - Farmer fields: name, phone, email, product, crop, land area, current fertilizer
 - Dealer fields: name, phone, email, product, shop name, GST, village, mandal, district, state, pincode
 
-## Cloudflare Pages deployment
+## Cloudflare deployment
 
 - **Output**: `output: 'static'` in `astro.config.mjs` — all 19 pages pre-rendered to `dist/`
-- **Deploy workflow**: `.github/workflows/deploy.yml` deploys `dist/` to Cloudflare Pages via `npx wrangler pages deploy`
-- **Required repo secrets**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
-- **Manual deploy**: `npx wrangler pages deploy dist --project-name=tricho-astr`
+- **Target**: Worker `vandhara-agro` (static assets only, no server code) — config in `wrangler.jsonc`
+- **Domains**: `vandharaagrotech.com` and `www.vandharaagrotech.com` are declared as `custom_domain` routes in `wrangler.jsonc`; dropping them from that file unbinds them on the next deploy. A zone redirect rule sends apex → `www` (301). Canonical host is `www`.
+- **Deploy workflow**: `.github/workflows/deploy.yml` runs `npx --yes wrangler@4 deploy` on pushes to `master`
+- **Required repo secrets**: `CLOUDFLARE_API_TOKEN` (must have Workers Scripts:Edit), `CLOUDFLARE_ACCOUNT_ID`
+- **Manual deploy**: `npm run build && npx wrangler deploy`
 - **Note**: `astro ^7.1.6` + `vite ^8.2.0` (with a matching `overrides` entry) — `npm run build` verified on this combo
 
 ## Notable details

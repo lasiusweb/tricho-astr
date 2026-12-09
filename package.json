@@ -14,7 +14,7 @@
     "a11y:lhci": "lhci autorun --config=./.lighthouserc.json"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.8.0",
+    "@lhci/cli": "^0.16.0",
     "@playwright/test": "^1.40.0"
   },
   "dependencies": {

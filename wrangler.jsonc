@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vandhara-agro",
+  "compatibility_date": "2026-08-02",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "vandharaagrotech.com", "custom_domain": true },
+    { "pattern": "www.vandharaagrotech.com", "custom_domain": true }
+  ]
+}
