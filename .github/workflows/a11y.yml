@@ -1,4 +1,4 @@
-name: Accessibility checks (Lighthouse & axe)
+name: Accessibility checks (Lighthouse & pa11y)
 
 on:
   pull_request:
@@ -8,6 +8,9 @@ jobs:
   a11y:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
 
     steps:
       - name: Checkout
@@ -41,9 +44,6 @@ jobs:
           score=$(jq '.categories.accessibility.score' lighthouse.json)
           echo "score=$score" >> $GITHUB_OUTPUT
 
-      - name: Run axe-core CLI
-        run: npx @axe-core/cli http://127.0.0.1:8080 --save=axe.json
-
       - name: Run pa11y (accessibility checks)
         # Use pa11y to produce a machine-readable JSON report
         run: |
@@ -69,7 +69,6 @@ jobs:
           name: a11y-reports
           path: |
             lighthouse.json
-            axe.json
             pa11y.json
 
       - name: Fail if Lighthouse accessibility < 90%
@@ -78,6 +77,8 @@ jobs:
           awk -v s="${{ steps.lighthouse.outputs.score }}" 'BEGIN { if (s < 0.9) { print "ACCESSIBILITY SCORE TOO LOW: " s; exit 1 } else { print "Accessibility score OK: " s; exit 0 } }'
 
       - name: Comment PR with scores
+        # Reporting only; a token without write access (e.g. fork PRs) must not fail the gate
+        continue-on-error: true
         uses: actions/github-script@v6
         env:
           LH_SCORE: ${{ steps.lighthouse.outputs.score }}
@@ -92,11 +93,10 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: pr,
-                body: `Automated accessibility check:\n- Lighthouse accessibility: ${pct} (raw: ${score})\n- axe report: attached as artifact\n\nIf the Lighthouse score is below 90%, this job fails. Please address failures before merging.`
+                body: `Automated accessibility check:\n- Lighthouse accessibility: ${pct} (raw: ${score})\n- pa11y report: attached as artifact\n\nIf the Lighthouse score is below 90%, this job fails. Please address failures before merging.`
               });
             }
 
       - name: Log summary
         run: |
           if [ -f lighthouse.json ]; then jq '.categories.accessibility.score' lighthouse.json || true; fi
-          if [ -f axe.json ]; then echo "axe.json size:" $(wc -c < axe.json) || true; fi

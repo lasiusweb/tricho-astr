@@ -12,8 +12,9 @@ export interface Props {
   image?: string;
 }
 
-const { title = "Vandhara Agrotech", description = "Eco-friendly fermented organic liquids for sustainable soil health", image = "/images/og-default.svg" } = Astro.props;
+const { title = "Vandhara Agrotech", description = "Eco-friendly fermented organic liquids for sustainable soil health", image = "/images/og-default.svg", canonical: canonicalProp } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const canonicalHref = canonicalProp ? String(canonicalProp) : canonicalURL;
 const imageURL = new URL(image, Astro.site).href;
 ---
 
@@ -26,12 +27,12 @@ const imageURL = new URL(image, Astro.site).href;
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#166534" />
     <meta name="generator" content={Astro.generator} />
     <ClientRouter />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    <link rel="alternate" type="application/rss+xml" title="Vandhara Agrotech - Learning Center" href="/rss.xml" />
+    <link rel="canonical" href={canonicalHref} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -128,6 +129,13 @@ const imageURL = new URL(image, Astro.site).href;
         }, { threshold: 0.5 });
         document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
       });
+
+      // Register a minimal service worker to enable installability checks in Lighthouse
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>
