@@ -1,6 +1,6 @@
 # tricho-astr — Vandhara Agrotech
 
-Astro 6.3.6 + Tailwind CSS v4 + Cloudflare Pages — Vandhara Agrotech website (organic fertilizer brand).
+Astro 7.1.6 + Tailwind CSS v4 + Cloudflare Pages — Vandhara Agrotech website (organic fertilizer brand).
 
 ## Commands
 
@@ -67,7 +67,7 @@ Product data lives in `src/data/products.json` — a Content Layer `file()` load
 - **Deploy workflow**: `.github/workflows/deploy.yml` deploys `dist/` to Cloudflare Pages via `npx wrangler pages deploy`
 - **Required repo secrets**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 - **Manual deploy**: `npx wrangler pages deploy dist --project-name=tricho-astr`
-- **Note**: `vite` is pinned to `^7.3.6` in `package.json` to avoid Vite 8/Rolldown incompatibility with `@tailwindcss/vite`
+- **Note**: `astro ^7.1.6` + `vite ^8.2.0` (with a matching `overrides` entry) — `npm run build` verified on this combo
 
 ## Notable details
 
